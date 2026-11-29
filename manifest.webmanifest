@@ -3,7 +3,7 @@
   "short_name": "Muro Participa",
   "description": "Què falta a Muro? Digues-ho ací, sense donar el teu nom.",
   "lang": "ca",
-  "start_url": "./",
+  "start_url": "./?v=2",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FDF1DE",
