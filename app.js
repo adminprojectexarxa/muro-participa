@@ -23,6 +23,11 @@ var T = {
     oberta: "Enquesta oberta", contestar: "Contestar",
     // portada per nivells (23 nov., fase 2)
     enqActives: "Enquestes actives", enqSub: "Contesta en un minut", propSub: "Sense donar el teu nom",
+    guardaMobil: "Guarda-la al mòbil", guardaPC: "Guarda-la a l'ordinador", guardaTit: "Tin-la a mà amb un accés directe",
+    guardaIos1: "Toca el botó Compartir", guardaIos1b: "(el quadrat amb la fletxa, a la barra de Safari)", guardaIos2: "Baixa i toca «Afegeix a la pantalla d'inici»",
+    guardaIos3: "Toca «Afegeix». Ja tens la icona al mòbil.", guardaIosObri: "Obri este enllaç a Safari: dins d'altres apps no apareix el botó Compartir.",
+    guardaApp: "Estàs dins d'una altra app (WhatsApp, Instagram, Facebook). Obri l'enllaç al navegador del mòbil (menú ⋮ o «Obrir al navegador») i torna a tocar este botó.",
+    guardaAnd: "Obri el menú del navegador (⋮) i toca «Instal·la l'aplicació» o «Afegeix a la pantalla d'inici».", guardaPCtxt: "Busca «Instal·la Muro Participa» a la barra d'adreces o al menú del navegador.",
     comVols: "Com vols participar?", nivellsNota: "Tu tries fins on vols arribar. Sense pressions. Sense judicis.",
     nv1: "Estar informat", nv1s: "Novetats, el ple i el treball dels grups",
     nv1t: "Seguix què passa a Muro i el treball de cada grup, sense cap compromís. Ningú no sabrà que ens segueixes si no vols.",
@@ -65,7 +70,7 @@ var T = {
     capGrup: "Els grups de treball comencen després de l'acte del 21 de novembre.",
     tancades: "propostes tancades", tancada1: "proposta tancada", voreGrup: "Vore el grup",
     grupsIntro: "Toca un grup per a vore què estudia, què ens vau dir i les propostes que tanca.", queDiu: "Què ens vau dir", estudiant: "Què estem estudiant",
-    propGrup: "Propostes del grup", alPrograma: "Al programa", veins: "Propostes de veïns per a este grup",
+    propGrup: "Propostes del grup", alPrograma: "Al programa", veins: "Propostes dels veïns",
     proposarGrup: "Envia una proposta a este grup", capEstudi: "El grup tot just comença.",
     notaPublica: "El treball intern del grup no es publica: ací ixen només les propostes que el grup tanca i les que passen al programa.",
     membres: "Membres", gestio: "Gestió", mesMarcats: "Els problemes més marcats",
@@ -121,12 +126,12 @@ var T = {
     avisGrup: "Açò només ho veieu els membres del grup. El públic veu la pàgina del grup amb els indicadors principals de l'enquesta (els de l'acte), què esteu estudiant, les propostes que tanqueu i les que passen al programa.",
     veurePublica: "Vore la pàgina pública del grup",
     resultatsComplets: "Resultats complets de l'enquesta", respostesLliures: "Les respostes lliures ixen tal com les va escriure la gent. No les compartiu fora del grup.",
-    docsContractes: "Documents i contractes", notaVeins: "Les propostes dels veïns ja s'han revisat i són públiques. L'estat que hi poseu també es veu a la pàgina pública.",
+    docsContractes: "Documents i contractes", notaVeins: "Les propostes dels veïns només les veieu els membres del grup. Estudieu-les i redacteu les vostres conclusions com a propostes per al programa: això és el que veurà la gent.",
     notaEsborrany: "Mentre una fitxa és «Esborrany», només la veu el grup.",
     grupsActius: "Grups actius", capActiu: "Encara no hi ha cap grup actiu.", totsGrups: "Tots els grups (activar o desactivar)",
     paginaPublica: "Pàgina pública", perRevisar: "Per revisar", pendentsPub: "pendents de publicar (propostes i preguntes).",
     queVeu: "Què veu cadascú",
-    queVeuLlista: [["Públic, sense codi", "Inici, enquestes noves, propostes, formació pública, programa, ple i preguntes. De cada grup actiu: els indicadors principals de l'enquesta (els de l'acte), què estudia, les propostes que tanca i les que passen al programa."],
+    queVeuLlista: [["Públic, sense codi", "Inici, enquestes noves, formulari per a fer propostes (sense veure les dels altres), formació pública, programa, ple i preguntes. De cada grup actiu: els indicadors principals de l'enquesta (els de l'acte), què estudia, les propostes que tanca i les que passen al programa."],
                    ["Membres d'un grup (codi del grup)", "Només el seu grup: punt de partida (infografies i resultats complets de l'enquesta), formació del grup i comuna, documents, contractes, propostes dels veïns i fitxes. No veuen la gestió ni els altres grups."],
                    ["Revisió", "Les propostes i preguntes pendents de publicar."],
                    ["Grup reduït", "Tots els grups (activar-los i entrar-hi), la revisió i l'assemblea."],
@@ -171,6 +176,11 @@ var T = {
     mesos: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
     oberta: "Encuesta abierta", contestar: "Contestar",
     enqActives: "Encuestas activas", enqSub: "Contesta en un minuto", propSub: "Sin dar tu nombre",
+    guardaMobil: "Guárdala en el móvil", guardaPC: "Guárdala en el ordenador", guardaTit: "Tenla a mano con un acceso directo",
+    guardaIos1: "Toca el botón Compartir", guardaIos1b: "(el cuadrado con la flecha, en la barra de Safari)", guardaIos2: "Baja y toca «Añadir a pantalla de inicio»",
+    guardaIos3: "Toca «Añadir». Ya tienes el icono en el móvil.", guardaIosObri: "Abre este enlace en Safari: dentro de otras apps no aparece el botón Compartir.",
+    guardaApp: "Estás dentro de otra app (WhatsApp, Instagram, Facebook). Abre el enlace en el navegador del móvil (menú ⋮ o «Abrir en el navegador») y vuelve a tocar este botón.",
+    guardaAnd: "Abre el menú del navegador (⋮) y toca «Instalar aplicación» o «Añadir a pantalla de inicio».", guardaPCtxt: "Busca «Instalar Muro Participa» en la barra de direcciones o en el menú del navegador.",
     comVols: "¿Cómo quieres participar?", nivellsNota: "Tú eliges hasta dónde llegar. Sin presiones. Sin juicios.",
     nv1: "Estar informado", nv1s: "Novedades, el pleno y el trabajo de los grupos",
     nv1t: "Sigue lo que pasa en Muro y el trabajo de cada grupo, sin ningún compromiso. Nadie sabrá que nos sigues si no quieres.",
@@ -213,7 +223,7 @@ var T = {
     capGrup: "Los grupos de trabajo empiezan después del acto del 21 de noviembre.",
     tancades: "propuestas cerradas", tancada1: "propuesta cerrada", voreGrup: "Ver el grupo",
     grupsIntro: "Toca un grupo para ver qué estudia, qué nos dijisteis y las propuestas que cierra.", queDiu: "Qué nos dijisteis", estudiant: "Qué estamos estudiando",
-    propGrup: "Propuestas del grupo", alPrograma: "En el programa", veins: "Propuestas de vecinos para este grupo",
+    propGrup: "Propuestas del grupo", alPrograma: "En el programa", veins: "Propuestas de los vecinos",
     proposarGrup: "Envía una propuesta a este grupo", capEstudi: "El grupo acaba de empezar.",
     notaPublica: "El trabajo interno del grupo no se publica: aquí salen solo las propuestas que el grupo cierra y las que pasan al programa.",
     membres: "Miembros", gestio: "Gestión", mesMarcats: "Los problemas más marcados",
@@ -256,7 +266,7 @@ function esc(s) {
 }
 // Les crides van a la part de Google (Apps Script) sense galetes: no depenen dels comptes del mòbil.
 var LECTURES = ['apiInici', 'apiNovetats', 'apiFormacions', 'apiEnquestes', 'apiEnquesta', 'apiResultats', 'apiTemes', 'apiPropostes', 'apiEstatProposta',
-  'apiMapa', 'apiFormacio', 'apiGrupsPublic', 'apiSeguiment', 'apiPrograma', 'apiPle', 'apiPreguntes', 'apiActes',
+  'apiFormacio', 'apiGrupsPublic', 'apiSeguiment', 'apiPrograma', 'apiPle', 'apiPreguntes', 'apiActes',
   'apiAcces', 'apiGrup', 'apiRevisio', 'apiReduit', 'apiAssemblea', 'apiPanell'];
 function api(fn) {
   var args = Array.prototype.slice.call(arguments, 1);
@@ -402,6 +412,39 @@ RUTES.novetats = function () {
   }).catch(falla);
 };
 
+// ---------- guardar l'app (accés directe) ----------
+// Res es guarda al dispositiu: l'oferta del navegador només viu en memòria mentre la pàgina està oberta.
+var OFERTA_INST = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); OFERTA_INST = e; });
+function jaInstalada() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function entornApp() {
+  var ua = navigator.userAgent || '';
+  return {
+    ios: /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    mobil: /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    dins: /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Twitter/i.test(ua)
+  };
+}
+var ICONA_COMPARTIR = '<svg class="ic-comp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function guardaHtml() {
+  if (jaInstalada()) return '';
+  return '<div class="guarda"><button class="boto sec2 petit" type="button" id="bguarda">' + esc(t(entornApp().mobil ? 'guardaMobil' : 'guardaPC')) +
+    '</button><div id="pguarda" class="pas-guarda" hidden></div></div>';
+}
+function passosGuarda() {
+  var e = entornApp(), h = '<h3>' + esc(t('guardaTit')) + '</h3>';
+  if (e.dins) return h + '<p>' + esc(t('guardaApp')) + '</p>';
+  if (e.ios) return h + '<ol><li>' + ICONA_COMPARTIR + ' ' + esc(t('guardaIos1')) + ' <small>' + esc(t('guardaIos1b')) + '</small></li><li>' +
+    esc(t('guardaIos2')) + '</li><li>' + esc(t('guardaIos3')) + '</li></ol>';
+  return h + '<p>' + esc(t(e.mobil ? 'guardaAnd' : 'guardaPCtxt')) + '</p>';
+}
+function activaGuarda() {
+  var b = $('bguarda'); if (!b) return;
+  b.onclick = function () {
+    if (OFERTA_INST && !entornApp().dins) { var o = OFERTA_INST; OFERTA_INST = null; o.prompt(); return; }
+    var p = $('pguarda'); p.hidden = !p.hidden; if (!p.hidden) p.innerHTML = passosGuarda();
+  };
+}
 // ---------- inici ----------
 // Portada (23 nov., fase 2): l'enquesta oberta dalt, un botó per nivell de participació, Formació i novetats.
 var RUTA_NIVELL = { 1: 'informat', 2: 'participar', 3: 'grup-treball', 4: 'assemblea', 5: 'politic' };
@@ -430,7 +473,8 @@ RUTES.inici = function () {
     esc(t('formacioSub')) + '</span></span></a>' +
     '<div id="iniciNov"><section class="targeta" aria-busy="true"><h2>' + esc(t('novetats')) + '</h2>' +
     '<div class="esquelet"></div><div class="esquelet"></div><div class="esquelet curt"></div></section></div>' +
-    '<div id="iniciComp"></div>');
+    '<div id="iniciComp"></div>' + guardaHtml());
+  activaGuarda();
   api('apiInici', LANG).then(function (d) {
     var dalt = $('iniciDalt'), nov = $('iniciNov'), comp = $('iniciComp');
     if (!dalt || !nov || !comp) return; // la persona ja ha canviat de pantalla
@@ -492,8 +536,7 @@ RUTES.participar = function () {
       '<div class="files-niv"><details class="fila-niv seguir"><summary><span>' + esc(t('segueix')) + '<small>' + esc(t('segueixSub')) +
       '</small></span></summary><label for="pnum">' + esc(t('numero')) + '</label><input type="number" id="pnum" min="1">' +
       '<button class="boto sec2" type="button" id="bnum">' + esc(t('buscar')) + '</button></details>' +
-      filaNivell('enquestes', t('totesEnq'), t('totesEnqSub')) + filaNivell('preguntes', t('preguntes'), t('preguntesSub')) +
-      filaNivell('mapa', t('mapa'), t('mapaSub')) + '</div>';
+      filaNivell('enquestes', t('totesEnq'), t('totesEnqSub')) + filaNivell('preguntes', t('preguntes'), t('preguntesSub')) + '</div>';
     pinta(h);
     $('bnum').onclick = function () { var n = valor('pnum'); if (n) ves('proposta/' + n); };
   }).catch(falla);
@@ -629,8 +672,7 @@ RUTES.resultats = function (id) {
 // ---------- propostes ----------
 RUTES.propostes = function () {
   carrega();
-  Promise.all([api('apiTemes', LANG), api('apiPropostes', LANG, '')]).then(function (d) {
-    var temes = d[0], llista = d[1];
+  api('apiTemes', LANG).then(function (temes) {
     var h = tornar() + '<h2>' + esc(t('ferProposta')) + '</h2><form id="fprop" class="targeta">' +
       '<label for="ptema">' + esc(t('tema')) + '</label><select id="ptema">' + temes.temes.map(function (x) {
         return '<option value="' + esc(x.id) + '">' + esc(x.nom) + '</option>';
@@ -644,14 +686,7 @@ RUTES.propostes = function () {
       '<label class="opcio"><input type="checkbox" id="pnorm">' + esc(t('normesProp')) + '</label>' +
       '<div id="errprop"></div><button class="boto" type="submit" id="bprop">' + esc(t('enviar')) + '</button></form>' +
       '<section class="targeta"><h3>' + esc(t('segueix')) + '</h3><label for="pnum">' + esc(t('numero')) +
-      '</label><input type="number" id="pnum" min="1"><button class="boto sec2" type="button" id="bnum">' + esc(t('buscar')) + '</button></section>' +
-      '<h3>' + esc(t('publicades')) + '</h3>';
-    if (!llista.length) h += '<p class="sec">' + esc(t('capProposta')) + '</p>';
-    llista.forEach(function (p) {
-      h += '<section class="targeta"><span class="sec">Núm. ' + esc(p.num) + ' · ' + esc(p.tema) + (p.lloc ? ' · ' + esc(p.lloc) : '') +
-        '</span><p><b>' + esc(t('problemaQ')) + '</b> ' + esc(p.problema) + '</p><p><b>' + esc(t('solucioQ')) + '</b> ' + esc(p.solucio) +
-        '</p><span class="estat t">' + esc(p.estat) + '</span>' + (p.motiu ? '<p class="sec">' + esc(p.motiu) + '</p>' : '') + '</section>';
-    });
+      '</label><input type="number" id="pnum" min="1"><button class="boto sec2" type="button" id="bnum">' + esc(t('buscar')) + '</button></section>';
     pinta(h);
     $('bnum').onclick = function () { var n = valor('pnum'); if (n) ves('proposta/' + n); };
     $('fprop').onsubmit = function (ev) {
@@ -675,18 +710,6 @@ RUTES.proposta = function (num) {
       (r.pendent ? ' <span class="sec">' + esc(t('pendentRev')) + '</span>' : '') +
       (r.motiu ? '<p>' + esc(r.motiu) + '</p>' : '') + '</section>';
     pinta(h);
-  }).catch(falla);
-};
-
-RUTES.mapa = function () {
-  carrega();
-  api('apiMapa').then(function (llista) {
-    var max = Math.max.apply(null, [1].concat(llista.map(function (l) { return l.propostes; })));
-    pinta(tornar() + '<h2>' + esc(t('mapa')) + '</h2><p class="sec">' + esc(t('mapaText')) + '</p><section class="targeta">' +
-      llista.map(function (l) {
-        return '<div class="res-op"><span>' + esc(l.lloc) + '</span><b>' + l.propostes + '</b></div><div class="barra"><i style="width:' +
-          Math.round(l.propostes * 100 / max) + '%"></i></div>';
-      }).join('') + '</section>');
   }).catch(falla);
 };
 
@@ -815,12 +838,6 @@ RUTES.seguiment = function (id) {
     g.fitxes.forEach(function (f) {
       h += '<section class="targeta"><span class="estat t">' + esc(f.estat) + '</span><h3>' + esc(f.titol) + '</h3><p><b>' +
         esc(t('problemaQ')) + '</b> ' + esc(f.problema) + '</p><p><b>' + esc(t('proposta')) + ':</b> ' + esc(f.proposta) + '</p></section>';
-    });
-    h += '<h3>' + esc(t('veins')) + '</h3>';
-    if (!g.propostesVeins.length) h += '<p class="sec">' + esc(t('capProposta')) + '</p>';
-    g.propostesVeins.forEach(function (p) {
-      h += '<section class="targeta"><span class="sec">Núm. ' + esc(p.num) + '</span><p>' + esc(p.problema) + '</p><p><b>→</b> ' +
-        esc(p.solucio) + '</p><span class="estat">' + esc(p.estat) + '</span></section>';
     });
     h += '<a class="boto" href="#propostes">' + esc(t('proposarGrup')) + '</a>' + compartir('seguiment/' + id, g.nom) +
       '<p class="sec nota-pub">' + esc(t('notaPublica')) + '</p>';
@@ -1041,7 +1058,7 @@ function vGrup(gid) {
         }).join('') + '</table><p class="sec">' + esc(t('fontPlacsp')) + ' ' + esc(d.contractes[0].actualitzat) + '</p></section>';
     } else h += '<p class="sec">—</p>';
     // 5. Propostes dels veïns
-    h += secInt(5, t('veins'), 'pub') + '<p class="sec">' + esc(t('notaVeins')) + '</p>';
+    h += secInt(5, t('veins'), 'grup') + '<p class="sec">' + esc(t('notaVeins')) + '</p>';
     if (!d.propostes.length) h += '<p class="sec">' + esc(t('capProposta')) + '</p>';
     d.propostes.forEach(function (p) {
       h += '<section class="targeta"><span class="sec">Núm. ' + esc(p.num) + (p.lloc ? ' · ' + esc(p.lloc) : '') + '</span><p>' + esc(p.problema) +

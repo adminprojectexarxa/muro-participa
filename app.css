@@ -11,7 +11,7 @@ a{color:var(--blau)}
 .cap{background:var(--blau);color:#fff;padding:14px 16px 18px}
 .cap .fila{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.logo{width:40px;height:40px}
+.logo{width:40px;height:40px;background:var(--crema);border-radius:50%;padding:4px;box-sizing:border-box}
 .marca b{display:block;font-size:1.1em;font-weight:800}
 .marca small{display:block;color:var(--taronja);font-weight:700;font-size:.68em;letter-spacing:.08em;text-transform:uppercase}
 .eines{display:flex;gap:6px}
@@ -159,3 +159,11 @@ a.boto-accio b{font-weight:800;font-size:1.02em}
 a.boto-accio span{font-size:.8em;font-weight:600;color:var(--gris);margin-top:3px}
 a.boto-accio.prin{background:var(--taronja);border-color:var(--taronja)}
 a.boto-accio.prin span{color:var(--blau);opacity:.8}
+
+.guarda{text-align:center;margin:18px 0 6px}
+.guarda .boto.petit{margin:0;color:var(--blau)}
+.pas-guarda{text-align:left;background:#fff;border:1px solid #d9d4c8;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.92em}
+.pas-guarda[hidden]{display:none}
+.pas-guarda h3{margin:0 0 8px;font-size:1em}
+.pas-guarda ol{margin:0;padding-left:20px}.pas-guarda li{margin:6px 0}
+.ic-comp{vertical-align:-4px;color:var(--blau)}
