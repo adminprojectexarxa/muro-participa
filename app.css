@@ -160,8 +160,8 @@ a.boto-accio span{font-size:.8em;font-weight:600;color:var(--gris);margin-top:3p
 a.boto-accio.prin{background:var(--taronja);border-color:var(--taronja)}
 a.boto-accio.prin span{color:var(--blau);opacity:.8}
 
-.guarda{text-align:center;margin:18px 0 6px}
-.guarda .boto.petit{margin:0;color:var(--blau)}
+.guarda{text-align:center;margin:0 0 14px}
+.guarda .guarda-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0;background:#C8102E;color:#fff;border:0;border-radius:12px;font-weight:800;font-size:1em}
 .pas-guarda{text-align:left;background:#fff;border:1px solid #d9d4c8;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.92em}
 .pas-guarda[hidden]{display:none}
 .pas-guarda h3{margin:0 0 8px;font-size:1em}

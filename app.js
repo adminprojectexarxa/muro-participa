@@ -426,10 +426,11 @@ function entornApp() {
   };
 }
 var ICONA_COMPARTIR = '<svg class="ic-comp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICONA_GUARDA = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function guardaHtml() {
   if (jaInstalada()) return '';
-  return '<div class="guarda"><button class="boto sec2 petit" type="button" id="bguarda">' + esc(t(entornApp().mobil ? 'guardaMobil' : 'guardaPC')) +
-    '</button><div id="pguarda" class="pas-guarda" hidden></div></div>';
+  return '<div class="guarda"><button class="boto guarda-b" type="button" id="bguarda">' + ICONA_GUARDA + '<span>' + esc(t(entornApp().mobil ? 'guardaMobil' : 'guardaPC')) +
+    '</span></button><div id="pguarda" class="pas-guarda" hidden></div></div>';
 }
 function passosGuarda() {
   var e = entornApp(), h = '<h3>' + esc(t('guardaTit')) + '</h3>';
@@ -464,7 +465,7 @@ RUTES.inici = function () {
       '</b><span>' + esc(t('nv' + n + 's')) + '</span></span></a>';
   };
   // Dalt, dos botons fixos (24 nov.): «Fes una proposta» i «Enquestes actives». Ixen al moment, sense esperar Google.
-  pinta('<div id="iniciDalt"></div><div class="accions-inici">' +
+  pinta(guardaHtml() + '<div id="iniciDalt"></div><div class="accions-inici">' +
     '<a class="boto-accio prin" href="#propostes"><b>' + esc(t('ferProposta')) + '</b><span>' + esc(t('propSub')) + '</span></a>' +
     '<a class="boto-accio" href="#enquestes"><b>' + esc(t('enqActives')) + '</b><span>' + esc(t('enqSub')) + '</span></a></div>' +
     '<h2 class="titol-sec">' + esc(t('comVols')) + '</h2><nav>' + [1, 2, 3, 4, 5].map(niv).join('') + '</nav>' +
@@ -473,7 +474,7 @@ RUTES.inici = function () {
     esc(t('formacioSub')) + '</span></span></a>' +
     '<div id="iniciNov"><section class="targeta" aria-busy="true"><h2>' + esc(t('novetats')) + '</h2>' +
     '<div class="esquelet"></div><div class="esquelet"></div><div class="esquelet curt"></div></section></div>' +
-    '<div id="iniciComp"></div>' + guardaHtml());
+    '<div id="iniciComp"></div>');
   activaGuarda();
   api('apiInici', LANG).then(function (d) {
     var dalt = $('iniciDalt'), nov = $('iniciNov'), comp = $('iniciComp');
