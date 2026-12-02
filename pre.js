@@ -11,7 +11,7 @@
   demana.forEach(function (fn) {
     var args = [lang];
     var ctl = window.AbortController ? new AbortController() : null;
-    if (ctl) setTimeout(function () { ctl.abort(); }, 10000); // si Google no respon, app.js ho torna a demanar
+    if (ctl) setTimeout(function () { ctl.abort(); }, 5000); // si Google no respon, app.js ho torna a demanar
     window.PRE_DADES[fn + '|' + JSON.stringify(args)] = fetch(APP_API, {
       method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit', redirect: 'follow', cache: 'no-store',
       signal: ctl ? ctl.signal : undefined
