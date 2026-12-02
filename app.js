@@ -278,20 +278,28 @@ function api(fn) {
       .catch(function () { return api.apply(null, [fn].concat(args)); });
   }
   var errXarxa = function () { var e = new Error(t('errXarxa')); e.xarxa = true; return e; };
-  var crida = function () {
+  var llegida = LECTURES.indexOf(fn) >= 0;
+  // Lectures: si Google no respon en uns segons, es talla i es torna a provar (2 des.). Els enviaments no es tallen ni es repetixen.
+  var crida = function (limit) {
+    var ctl = (llegida && window.AbortController) ? new AbortController() : null, tm = null;
+    if (ctl) tm = setTimeout(function () { ctl.abort(); }, limit);
     return fetch(APP_API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit',
-                            redirect: 'follow', cache: 'no-store' })
+                            redirect: 'follow', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
       .catch(function () { throw errXarxa(); })
       .then(function (r) { return r.json().catch(function () { throw errXarxa(); }); })
-      .then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || t('errXarxa')); return d.valor; });
+      .then(function (d) { clearTimeout(tm); if (!d || !d.ok) throw new Error((d && d.error) || t('errXarxa')); return d.valor; },
+            function (e) { clearTimeout(tm); throw e; });
   };
-  // Si Google està ocupat, o falla la connexió en una consulta, es torna a provar una vegada.
-  // Els enviaments (propostes, vots...) no es repetixen sols, per a no duplicar-los.
-  return crida().catch(function (e) {
+  // Memòria curta (60 s) de les lectures: en tornar enrere no es torna a demanar. Qualsevol enviament la buida.
+  var clauMem = fn + '|' + JSON.stringify(args), mem = api.mem = api.mem || {};
+  if (!llegida) api.mem = {};
+  else if (mem[clauMem] && Date.now() - mem[clauMem].t < 60000) return Promise.resolve(mem[clauMem].v);
+  // Si Google està ocupat, o falla/es talla la connexió en una consulta, es torna a provar una vegada.
+  return crida(10000).catch(function (e) {
     var ocupat = /too many|simult|invoked/i.test((e && e.message) || '');
-    if (!ocupat && !(e && e.xarxa && LECTURES.indexOf(fn) >= 0)) throw e;
-    return new Promise(function (ok) { setTimeout(ok, 1500); }).then(crida);
-  });
+    if (!ocupat && !(e && e.xarxa && llegida)) throw e;
+    return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return crida(15000); });
+  }).then(function (v) { if (llegida) api.mem[clauMem] = { t: Date.now(), v: v }; return v; });
 }
 function pinta(h) { $('vista').innerHTML = h; window.scrollTo(0, 0); }
 function carrega() { pinta('<div class="carrega">' + esc(t('carregant')) + '</div>'); }
@@ -487,8 +495,7 @@ RUTES.inici = function () {
     nov.innerHTML = (d.novetats && d.novetats.length) ?
       '<section class="targeta"><h2>' + esc(t('novetats')) + '</h2>' + llistaNovetats(d.novetats) +
       (d.mesNovetats ? '<a class="boto sec2" href="#novetats">' + esc(t('totesNovetats')) + '</a>' : '') + '</section>' : '';
-    comp.innerHTML = d.comptador ? '<section class="targeta"><h2>Participació</h2><p>' + d.comptador.respostes + ' respostes · ' +
-      d.comptador.propostes + ' propostes · ' + d.comptador.visites + ' visites</p></section>' : '';
+    comp.innerHTML = '';
   }).catch(function (e) {
     var nov = $('iniciNov');
     if (nov) nov.innerHTML = error(e);
@@ -644,9 +651,14 @@ function obrirEnquesta(id) {
         var h2 = '<div class="exit">' + esc(t('gracies')) + '</div>';
         if (r.resultatsVisibles) h2 += '<a class="boto" href="#resultats/' + encodeURIComponent(e.id) + '">' + esc(t('veureResultats')) + '</a>';
         // Continuïtat: la següent enquesta oberta i «Fes una proposta».
+        if (r.resultatsVisibles) h2 += '<div id="parcials"></div>';
         h2 += compartir('enquesta/' + e.id, e.titol) + '<div id="seguentEnq"></div>' +
           '<a class="boto sec2" href="#propostes">' + esc(t('ferProposta')) + '</a><p>' + tornar() + '</p>';
         pinta(h2);
+        if (r.resultatsVisibles) api('apiResultats', e.id, LANG).then(function (res) {
+          var c = $('parcials');
+          if (c) c.innerHTML = '<h3>' + esc(t('resultats')) + '</h3>' + barresResultats(res);
+        }).catch(function () {});
         api('apiEnquestes', LANG).then(function (d) {
           var altra = d.actives.filter(function (x) { return String(x.id) !== String(e.id); })[0], c = $('seguentEnq');
           if (altra && c) c.innerHTML = '<h3>' + esc(t('altraEnq')) + '</h3>' + targetaEnquesta(altra, false);
@@ -656,15 +668,18 @@ function obrirEnquesta(id) {
   }).catch(falla);
 }
 
+function barresResultats(r) {
+  var h = '';
+  r.preguntes.forEach(function (p) {
+    if (p.tipus === 'imatge' || p.tipus === 'lliure') return;
+    h += '<section class="targeta"><h3>' + esc(p.text) + '</h3>' + barres(p.valors) + '</section>';
+  });
+  return h;
+}
 RUTES.resultats = function (id) {
   carrega();
   api('apiResultats', id, LANG).then(function (r) {
-    var h = tornar('enquestes') + '<span class="etiqueta">' + esc(t('resultats')) + '</span><h2>' + esc(r.titol) + '</h2><p class="sec">' +
-      r.participants + ' ' + esc(r.participants === 1 ? t('participant1') : t('participants')) + '</p>';
-    r.preguntes.forEach(function (p) {
-      if (p.tipus === 'imatge' || p.tipus === 'lliure') return;
-      h += '<section class="targeta"><h3>' + esc(p.text) + '</h3>' + barres(p.valors) + '</section>';
-    });
+    var h = tornar('enquestes') + '<span class="etiqueta">' + esc(t('resultats')) + '</span><h2>' + esc(r.titol) + '</h2>' + barresResultats(r);
     h += compartir('resultats/' + id, r.titol);
     pinta(h);
   }).catch(falla);
