@@ -295,10 +295,13 @@ function api(fn) {
   if (!llegida) api.mem = {};
   else if (mem[clauMem] && Date.now() - mem[clauMem].t < 60000) return Promise.resolve(mem[clauMem].v);
   // Si Google està ocupat, o falla/es talla la connexió en una consulta, es torna a provar una vegada.
-  return crida(10000).catch(function (e) {
+  return crida(llegida ? 5000 : 0).catch(function (e) {
     var ocupat = /too many|simult|invoked/i.test((e && e.message) || '');
     if (!ocupat && !(e && e.xarxa && llegida)) throw e;
-    return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return crida(15000); });
+    return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { return crida(6000); });
+  }).catch(function (e) {
+    if (!(e && e.xarxa && llegida)) throw e;
+    return crida(15000); // tercer intent, més paciència
   }).then(function (v) { if (llegida) api.mem[clauMem] = { t: Date.now(), v: v }; return v; });
 }
 function pinta(h) { $('vista').innerHTML = h; window.scrollTo(0, 0); }
